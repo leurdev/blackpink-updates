@@ -23,7 +23,7 @@ export default function SearchBox({ posts }: { posts: Post[] }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search posts..."
-        className="w-full border rounded px-4 py-2 mb-6"
+                 className="w-full border rounded px-4 py-3 mb-6 min-h-[44px]"
       />
       <div className="space-y-4">
         {results.map((p) => (

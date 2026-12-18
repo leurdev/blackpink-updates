@@ -43,7 +43,7 @@ export default function Home() {
                   </Link>
                 </h2>
                 <p className="text-muted mb-4">{featured.excerpt}</p>
-                <Link href={`/posts/${featured.slug}`} className="text-accent font-medium">
+                <Link href={`/posts/${featured.slug}`} className="text-accent font-medium inline-block py-2 min-h-[44px]">
                   Read more →
                 </Link>
               </div>
@@ -100,7 +100,7 @@ export default function Home() {
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-2xl font-bold">Latest posts</h2>
-          <Link href="/posts" className="text-accent text-sm">View all →</Link>
+          <Link href="/posts" className="text-accent text-sm inline-block py-2 min-h-[44px]">View all →</Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {latest.map((p) => (

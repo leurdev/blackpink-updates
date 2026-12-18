@@ -55,11 +55,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <nav className="text-sm text-muted mb-4" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-accent">Home</Link>
+                    <Link href="/" className="hover:text-accent inline-block py-2 min-h-[44px]">Home</Link>
         {primaryCategory && (
           <>
             <span className="mx-2">›</span>
-            <Link href={`/category/${primaryCategory}`} className="hover:text-accent">
+            <Link href={`/category/${primaryCategory}`} className="hover:text-accent inline-block py-2 min-h-[44px]">
               {categoryName(primaryCategory)}
             </Link>
           </>
@@ -99,7 +99,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <Link
               key={c}
               href={`/category/${c}`}
-              className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent hover:bg-accent/20"
+              className="rounded-full bg-accent/10 px-3 py-2 text-xs font-medium text-accent hover:bg-accent/20 min-h-[44px] inline-flex items-center"
             >
               {categoryName(c)}
             </Link>
@@ -108,7 +108,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <Link
               key={m}
               href={`/members/${m}`}
-              className="rounded-full border border-accent/30 px-3 py-1 text-xs font-medium text-accent hover:bg-accent/10"
+              className="rounded-full border border-accent/30 px-3 py-2 text-xs font-medium text-accent hover:bg-accent/10 min-h-[44px] inline-flex items-center"
             >
               {memberName(m)}
             </Link>
@@ -133,7 +133,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   href={u}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-accent hover:underline"
+                  className="text-sm text-accent hover:underline inline-block py-2 min-h-[44px]"
                 >
                   {new URL(u).hostname}
                 </a>
@@ -148,14 +148,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
         <div className="mt-8 flex justify-between gap-4 text-sm">
           {newer ? (
-            <Link href={`/posts/${newer.slug}`} className="text-accent hover:underline">
+            <Link href={`/posts/${newer.slug}`} className="text-accent hover:underline inline-block py-2 min-h-[44px]">
               ← {newer.title}
             </Link>
           ) : (
             <span />
           )}
           {older ? (
-            <Link href={`/posts/${older.slug}`} className="text-accent hover:underline text-right">
+            <Link href={`/posts/${older.slug}`} className="text-accent hover:underline text-right inline-block py-2 min-h-[44px]">
               {older.title} →
             </Link>
           ) : (

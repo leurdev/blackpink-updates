@@ -28,7 +28,7 @@ export default function PostCard({ post }: { post: Post }) {
           {post.categories[0] && (
             <Link
               href={`/category/${post.categories[0]}`}
-              className="rounded-full bg-accent/10 px-2 py-0.5 font-medium text-accent hover:bg-accent/20"
+              className="rounded-full bg-accent/10 px-3 py-2 font-medium text-accent hover:bg-accent/20 min-h-[44px] inline-flex items-center"
             >
               {categoryName(post.categories[0])}
             </Link>
@@ -36,7 +36,7 @@ export default function PostCard({ post }: { post: Post }) {
           <span className="text-muted">{formatDate(post.publishedAt)}</span>
         </div>
         <h2 className="font-display text-lg font-semibold leading-tight mb-2">
-          <Link href={`/posts/${post.slug}`} className="hover:text-accent">
+          <Link href={`/posts/${post.slug}`} className="hover:text-accent inline-block min-h-[44px]">
             {post.title}
           </Link>
         </h2>
