@@ -6,9 +6,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
         <div>
           <div className="font-display font-bold text-accent mb-2">BLACKPINK Updates</div>
-          <p className="text-muted">
-            Fan-made site. Not affiliated with YG Entertainment or BLACKPINK.
-          </p>
+
         </div>
         <div>
           <div className="font-medium mb-2">Site</div>
@@ -20,9 +18,7 @@ export default function Footer() {
         </div>
         <div>
           <div className="font-medium mb-2">Archive</div>
-          <p className="text-muted">
-            Original fansite run by Annie Park (blackpinkupdate.com), 2017-2022.
-          </p>
+
           <p className="text-muted mt-2">
             Contact: <a href="mailto:hello@blackpinkupdates.example" className="text-accent">hello@blackpinkupdates.example</a>
           </p>
