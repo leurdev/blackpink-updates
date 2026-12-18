@@ -4,6 +4,16 @@ import { MEMBERS } from '@/lib/categories';
 import { getPostsByMember } from '@/lib/posts';
 import MemberTabs from '@/components/MemberTabs';
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const member = MEMBERS.find((m) => m.slug === slug);
+  if (!member) return {};
+  return {
+    title: `${member.name} | BLACKPINK Updates`,
+    description: member.bio,
+  };
+}
+
 export function generateStaticParams() {
   return MEMBERS.map((m) => ({ slug: m.slug }));
 }

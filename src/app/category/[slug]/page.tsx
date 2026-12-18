@@ -4,6 +4,16 @@ import { CATEGORIES, categoryName } from '@/lib/categories';
 import { getPostsByCategory } from '@/lib/posts';
 import PostsList from '@/components/PostsList';
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const cat = CATEGORIES.find((c) => c.slug === slug);
+  if (!cat) return {};
+  return {
+    title: `${cat.name} | BLACKPINK Updates`,
+    description: cat.description,
+  };
+}
+
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
 }

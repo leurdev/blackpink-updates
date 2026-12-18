@@ -181,9 +181,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </section>
         )}
 
-        <div className="mt-8 text-xs text-muted">
-          Fan-made content. Not affiliated with YG Entertainment or BLACKPINK.
-        </div>
       </div>
     </article>
   );
