@@ -17,7 +17,7 @@ export default function PostsList({ posts }: { posts: Post[] }) {
         <div className="text-center mt-8">
           <button
             onClick={() => setCount((c) => c + 12)}
-            className="px-6 py-2 bg-pink-600 text-white rounded hover:bg-pink-700"
+            className="px-6 py-3 bg-accent text-white rounded hover:bg-accent-hover min-h-[44px]"
           >
             Load more
           </button>

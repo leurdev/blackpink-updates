@@ -22,7 +22,7 @@ export default function MemberTabs({ posts }: { posts: Post[] }) {
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
+            className={`px-4 py-3 text-sm font-medium border-b-2 -mb-px min-h-[44px] ${
               tab === t.key
                 ? 'border-accent text-accent'
                 : 'border-transparent text-muted hover:text-foreground'

@@ -102,7 +102,7 @@ export default function Header() {
                     href={`/category/${c.slug}`}
                     role="menuitem"
                     tabIndex={0}
-                    className="block px-3 py-2 rounded hover:bg-accent/10 focus:bg-accent/10 outline-none"
+                    className="block px-3 py-2 rounded hover:bg-accent/10 focus:bg-accent/10 outline-none min-h-[44px] flex items-center"
                     onClick={() => setOpenMenu(null)}
                   >
                     {c.name}
@@ -134,7 +134,7 @@ export default function Header() {
                     href={`/members/${m.slug}`}
                     role="menuitem"
                     tabIndex={0}
-                    className="block px-3 py-2 rounded hover:bg-accent/10 focus:bg-accent/10 outline-none"
+                    className="block px-3 py-2 rounded hover:bg-accent/10 focus:bg-accent/10 outline-none min-h-[44px] flex items-center"
                     onClick={() => setOpenMenu(null)}
                   >
                     {m.name}
@@ -149,14 +149,14 @@ export default function Header() {
           </Link>
         </nav>
         <div className="flex items-center gap-3">
-          <Link href="/search" aria-label="Search" className="p-2 rounded hover:bg-accent/10">
+          <Link href="/search" aria-label="Search" className="p-3 rounded hover:bg-accent/10 min-h-[44px] min-w-[44px] inline-flex items-center justify-center">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
           </Link>
           <button
-            className="md:hidden p-2 rounded hover:bg-accent/10"
+            className="md:hidden p-3 rounded hover:bg-accent/10 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
             onClick={() => setMobile((v) => !v)}
             aria-label="Menu"
           >
@@ -168,20 +168,20 @@ export default function Header() {
       </div>
       {mobile && (
         <div className="md:hidden border-t border-border bg-background px-4 py-3 space-y-2">
-          <Link href="/posts" className="block py-2" onClick={() => setMobile(false)}>Posts</Link>
+          <Link href="/posts" className="block py-3 min-h-[44px] flex items-center" onClick={() => setMobile(false)}>Posts</Link>
           <div className="py-2 font-medium">Categories</div>
           {CATEGORIES.map((c) => (
-            <Link key={c.slug} href={`/category/${c.slug}`} className="block py-1 pl-4" onClick={() => setMobile(false)}>
+            <Link key={c.slug} href={`/category/${c.slug}`} className="block py-3 pl-4 min-h-[44px] flex items-center" onClick={() => setMobile(false)}>
               {c.name}
             </Link>
           ))}
           <div className="py-2 font-medium">Members</div>
           {MEMBERS.map((m) => (
-            <Link key={m.slug} href={`/members/${m.slug}`} className="block py-1 pl-4" onClick={() => setMobile(false)}>
+            <Link key={m.slug} href={`/members/${m.slug}`} className="block py-3 pl-4 min-h-[44px] flex items-center" onClick={() => setMobile(false)}>
               {m.name}
             </Link>
           ))}
-          <Link href="/about" className="block py-2" onClick={() => setMobile(false)}>About</Link>
+          <Link href="/about" className="block py-3 min-h-[44px] flex items-center" onClick={() => setMobile(false)}>About</Link>
         </div>
       )}
     </header>

@@ -19,7 +19,7 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
         href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(fullUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full border border-border px-3 py-1 text-sm hover:bg-accent/10"
+        className="rounded-full border border-border px-4 py-2 text-sm hover:bg-accent/10 min-h-[44px] inline-flex items-center"
       >
         Share on X
       </a>
@@ -27,13 +27,13 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(fullUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full border border-border px-3 py-1 text-sm hover:bg-accent/10"
+        className="rounded-full border border-border px-4 py-2 text-sm hover:bg-accent/10 min-h-[44px] inline-flex items-center"
       >
         Facebook
       </a>
       <button
         onClick={copy}
-        className="rounded-full border border-border px-3 py-1 text-sm hover:bg-accent/10"
+        className="rounded-full border border-border px-4 py-2 text-sm hover:bg-accent/10 min-h-[44px] inline-flex items-center"
       >
         {copied ? 'Copied' : 'Copy link'}
       </button>

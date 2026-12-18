@@ -23,7 +23,7 @@ export default function TimelineList({ posts }: { posts: Post[] }) {
           <a
             key={y}
             href={`#year-${y}`}
-            className="rounded-full border border-border px-3 py-1 text-sm hover:bg-accent/10 hover:text-accent"
+            className="rounded-full border border-border px-4 py-2 text-sm hover:bg-accent/10 hover:text-accent min-h-[44px] inline-flex items-center"
           >
             {y}
           </a>
@@ -45,7 +45,7 @@ export default function TimelineList({ posts }: { posts: Post[] }) {
                       day: 'numeric',
                     })}
                   </div>
-                  <Link href={`/posts/${p.slug}`} className="font-medium hover:text-accent">
+                  <Link href={`/posts/${p.slug}`} className="font-medium hover:text-accent inline-block py-1 min-h-[44px]">
                     {p.title}
                   </Link>
                 </div>
