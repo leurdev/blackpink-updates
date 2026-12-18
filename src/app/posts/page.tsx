@@ -1,13 +1,13 @@
 import { allPosts } from '@/lib/posts';
-import PostsList from '@/components/PostsList';
+import TimelineList from '@/components/TimelineList';
 
 export const metadata = { title: 'Posts | BLACKPINK Updates' };
 
 export default function PostsPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-6">All posts</h1>
-      <PostsList posts={allPosts} />
+      <h1 className="font-display text-3xl font-bold mb-6">Timeline</h1>
+      <TimelineList posts={allPosts} />
     </div>
   );
 }

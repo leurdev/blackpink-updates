@@ -1,8 +1,12 @@
-import type { Metadata } from 'next';
+import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
-import Link from 'next/link';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
-export const metadata: Metadata = {
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display' });
+
+export const metadata = {
   title: 'BLACKPINK Updates',
   description: 'Fan-made BLACKPINK news, music, tour, members, photos, solos, brand deals and awards.',
   metadataBase: new URL('https://blackpink-updates.vercel.app'),
@@ -10,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-white text-gray-900">
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -23,24 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }),
           }}
         />
-        <header className="border-b border-pink-100 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
-            <Link href="/" className="text-xl font-bold text-pink-600">BLACKPINK Updates</Link>
-            <nav className="flex gap-4 text-sm">
-              <Link href="/posts" className="hover:text-pink-600">Posts</Link>
-              <Link href="/category/news" className="hover:text-pink-600">Categories</Link>
-              <Link href="/members/jisoo" className="hover:text-pink-600">Members</Link>
-              <Link href="/search" className="hover:text-pink-600">Search</Link>
-              <Link href="/about" className="hover:text-pink-600">About</Link>
-            </nav>
-          </div>
-        </header>
+        <Header />
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="border-t border-pink-100 mt-12">
-          <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-gray-500">
-            Fan-made site. Not affiliated with YG Entertainment or BLACKPINK.
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

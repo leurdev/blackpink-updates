@@ -10,10 +10,30 @@ export const CATEGORIES = [
 ];
 
 export const MEMBERS = [
-  { slug: 'jisoo', name: 'Jisoo' },
-  { slug: 'jennie', name: 'Jennie' },
-  { slug: 'rose', name: 'Rosé' },
-  { slug: 'lisa', name: 'Lisa' },
+  {
+    slug: 'jisoo',
+    name: 'Jisoo',
+    bio: 'BLACKPINK vocalist and actress. Known for calm, elegant visuals and solo acting work.',
+    socials: [{ label: 'Instagram', url: 'https://www.instagram.com/sooyaaa__/' }],
+  },
+  {
+    slug: 'jennie',
+    name: 'Jennie',
+    bio: 'BLACKPINK rapper and vocalist. Solo artist and global brand ambassador.',
+    socials: [{ label: 'Instagram', url: 'https://www.instagram.com/jennierubyjane/' }],
+  },
+  {
+    slug: 'rose',
+    name: 'Rosé',
+    bio: 'BLACKPINK vocalist and guitarist. Solo singer-songwriter.',
+    socials: [{ label: 'Instagram', url: 'https://www.instagram.com/roses_are_rosie/' }],
+  },
+  {
+    slug: 'lisa',
+    name: 'Lisa',
+    bio: 'BLACKPINK main dancer and rapper. Solo performer and global star.',
+    socials: [{ label: 'Instagram', url: 'https://www.instagram.com/lalalalisa_m/' }],
+  },
 ];
 
 export function categoryName(slug: string) {

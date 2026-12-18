@@ -39,6 +39,10 @@ export function getPostsByMember(member: string) {
   return allPosts.filter((p) => p.members.includes(member));
 }
 
+export function getLatestByMember(member: string) {
+  return allPosts.find((p) => p.members.includes(member)) || null;
+}
+
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -46,3 +50,17 @@ export function formatDate(iso: string) {
     day: 'numeric',
   });
 }
+
+export function getMilestones(limit = 8) {
+  const keywords = /anniversary|tour|debut|wins|release|comeback/i;
+  return allPosts
+    .filter((p) => !/monthly update/i.test(p.title))
+    .filter(
+      (p) =>
+        p.categories.includes('awards') ||
+        p.categories.includes('tour') ||
+        keywords.test(p.title)
+    )
+    .slice(0, limit);
+}
+
